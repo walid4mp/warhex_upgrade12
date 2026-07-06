@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Warhex Online Arena — ألعاب أونلاين</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <!-- ─────────── Header ─────────── -->
+    <header class="topbar card">
+      <div>
+        <div class="brand-row">
+          <span class="brand-badge">⚔ WARHEX</span>
+          <span class="muted">ساحة ألعاب أونلاين</span>
+        </div>
+        <h1>بوابة الألعاب متعددة اللاعبين</h1>
+        <p class="muted">شطرنج • لودو • جاكارو • Warhex • Connect 4 — غرف حقيقية، مايك، حسابات، قاعدة بيانات</p>
+      </div>
+      <div id="profileBox" class="profile-box hidden"></div>
+    </header>
+
+    <!-- ─────────── Auth ─────────── -->
+    <section id="authSection" class="auth-grid">
+      <div class="card auth-card">
+        <h2>🔑 تسجيل دخول</h2>
+        <input id="loginUser" placeholder="اسم المستخدم" autocomplete="username" />
+        <input id="loginPass" type="password" placeholder="كلمة المرور" autocomplete="current-password" />
+        <button id="loginBtn">دخول</button>
+      </div>
+      <div class="card auth-card">
+        <h2>✨ إنشاء حساب</h2>
+        <input id="registerUser" placeholder="اسم المستخدم الجديد" autocomplete="username" />
+        <input id="registerPass" type="password" placeholder="كلمة المرور" autocomplete="new-password" />
+        <button id="registerBtn">إنشاء</button>
+      </div>
+    </section>
+
+    <!-- ─────────── Main app ─────────── -->
+    <section id="appSection" class="hidden">
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="card stat"><span>🪙</span><strong id="coinsLabel">0</strong><small>ذهب</small></div>
+        <div class="card stat"><span>💎</span><strong id="gemsLabel">0</strong><small>ألماس</small></div>
+        <div class="card stat"><span>📊</span><strong id="levelLabel">0</strong><small>مستوى</small></div>
+      </div>
+
+      <div class="main-grid">
+        <!-- Games + room controls -->
+        <section class="card games-panel">
+          <div class="panel-head"><h2>🎮 الألعاب</h2><span class="muted">جاهزة للعب</span></div>
+          <div class="games-grid">
+            <button class="game-card selected" data-game="chess">
+              <h3>♟ شطرنج</h3><p>قواعد كاملة: قلعة، ترقية، كش، كش ملك</p>
+            </button>
+            <button class="game-card" data-game="ludo">
+              <h3>🎲 لودو</h3><p>أسر، دخول بـ6، خلايا آمنة، ثلاث ستات</p>
+            </button>
+            <button class="game-card" data-game="jackaroo">
+              <h3>🃏 جاكارو</h3><p>أوراق، تبديل، تقسيم، أسر</p>
+            </button>
+            <button class="game-card" data-game="warhex">
+              <h3>⬡ Warhex</h3><p>معارك رقعة سداسية</p>
+            </button>
+            <button class="game-card" data-game="connect4">
+              <h3>🔴 Connect 4</h3><p>أربعة في صف</p>
+            </button>
+          </div>
+
+          <div class="room-actions">
+            <input id="roomName" placeholder="اسم الغرفة" />
+            <button id="createRoomBtn">➕ إنشاء غرفة</button>
+          </div>
+          <div class="room-actions">
+            <input id="roomCodeInput" placeholder="كود الغرفة" />
+            <button id="joinRoomBtn">🔗 انضمام</button>
+          </div>
+          <div class="room-actions">
+            <button id="leaderboardBtn" class="secondary">🏆 المتصدرون</button>
+            <button id="historyBtn" class="secondary">📜 سجلي</button>
+            <button id="logoutBtn" class="secondary danger">🚪 خروج</button>
+          </div>
+        </section>
+
+        <!-- Room panel -->
+        <section class="card room-panel">
+          <div class="panel-head">
+            <h2>🏠 الغرفة</h2>
+            <span id="roomMeta" class="muted">لا توجد غرفة</span>
+          </div>
+          <div id="roomBox" class="room-box muted">ادخل أو أنشئ غرفة للبدء.</div>
+          <div class="actions-row">
+            <button id="startGameBtn">▶ ابدأ المباراة</button>
+            <button id="leaveRoomBtn" class="secondary">🚪 مغادرة</button>
+            <button id="voiceBtn" class="secondary">🔇 تشغيل المايك</button>
+          </div>
+          <div class="chat-box" id="chatBox"></div>
+          <div class="room-actions">
+            <input id="chatInput" placeholder="اكتب رسالة للغرفة…" />
+            <button id="sendChatBtn">📨 إرسال</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- Game stage -->
+      <section class="card game-stage">
+        <div class="panel-head">
+          <h2>🎯 ساحة اللعب</h2>
+          <span id="gameHint" class="muted">اختر/أنشئ غرفة</span>
+        </div>
+        <div id="gameMount"></div>
+      </section>
+    </section>
+  </div>
+
+  <!-- ─────────── Modal ─────────── -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-content card">
+      <div class="modal-head">
+        <h2 id="modalTitle"></h2>
+        <button id="modalClose" class="secondary">✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- ─────────── Scripts ─────────── -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="games/chess.js"></script>
+  <script src="games/ludo.js"></script>
+  <script src="games/jackaroo.js"></script>
+  <script src="games/warhex.js"></script>
+  <script src="games/connect4.js"></script>
+  <script src="webrtc.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
